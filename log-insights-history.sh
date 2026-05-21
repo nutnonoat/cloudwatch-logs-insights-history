@@ -3,9 +3,9 @@ echo -e "QueryId\tDataScanned\tRecordsMatched"
 PROFILE=${1:-"tam-demo"}
 REGION=${2:-"us-west-2"}
 LOG_GROUP=${3:-"/aws/lambda/my-function"}
-DATE_FROM=${4:-"2024-01-01"}
-DATE_TO=${5:-"2025-12-31"}
-MAX_ITEMS=${6:-100}
+DATE_FROM=${4:-"2026-05-01"}
+DATE_TO=${5:-"2026-05-07"}
+MAX_ITEMS=${6:-1000}
 FROM_EPOCH=$(date -j -f "%Y-%m-%d" "$DATE_FROM" "+%s" 2>/dev/null || echo "0")000
 TO_EPOCH=$(date -j -f "%Y-%m-%d" "$DATE_TO" "+%s" 2>/dev/null || echo "9999999999")000
 aws logs describe-queries --profile "$PROFILE" --region "$REGION" --max-items "$MAX_ITEMS" --log-group-name "$LOG_GROUP" --query "queries[?createTime >= \`$FROM_EPOCH\` && createTime <= \`$TO_EPOCH\`].queryId" --output text | tr '\t' '\n' | while read query_id; do

@@ -28,9 +28,11 @@ A shell script to retrieve CloudWatch Logs Insights query history with statistic
 1. **profile** (default: "tam-demo") - AWS profile name
 2. **region** (default: "us-west-2") - AWS region
 3. **log-group** (default: "/aws/lambda/my-function") - CloudWatch log group name
-4. **date-from** (default: "2024-01-01") - Start date in YYYY-MM-DD format
-5. **date-to** (default: "2025-12-31") - End date in YYYY-MM-DD format
-6. **max-items** (default: 100) - Maximum number of queries to retrieve
+4. **date-from** (default: "2026-05-01") - Start date in YYYY-MM-DD format
+5. **date-to** (default: "2026-05-07") - End date in YYYY-MM-DD format
+6. **max-items** (default: 1000) - Maximum number of queries to retrieve
+
+> **Note:** `max-items` limits the API response (most recent queries first), then `date-from`/`date-to` filter that result client-side. If your target date range is far in the past, increase `max-items` to ensure those queries are included in the initial API response.
 
 ### Examples
 
@@ -64,7 +66,7 @@ fbdd0f18-f719-45ef-9eba-542fcff4103c	0.0	0.0
 
 ## Notes
 
-- Script retrieves up to specified max-items (default 100) most recent queries
+- Script retrieves up to specified max-items (default 1000) most recent queries
 - Date filtering uses CloudWatch's millisecond timestamps
 - Queries with 0 data scanned typically failed or returned no results
 - Output can be piped to files or other tools for further processing
