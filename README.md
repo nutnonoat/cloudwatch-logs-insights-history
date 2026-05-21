@@ -44,7 +44,7 @@ A shell script to retrieve CloudWatch Logs Insights query history with statistic
 ./log-insights-history.sh "my-profile" "us-east-1"
 
 # Full specification with 200 max queries
-./log-insights-history.sh "tam-demo" "us-west-2" "/aws/lambda/CorgiGuard-Feedback-Get" "2024-11-01" "2025-11-06" 200
+./log-insights-history.sh "tam-demo" "us-west-2" "/aws/lambda/my-api-handler" "2024-11-01" "2025-11-06" 200
 
 # Get only last 10 queries
 ./log-insights-history.sh "tam-demo" "us-west-2" "/aws/lambda/my-function" "2024-01-01" "2025-12-31" 10
